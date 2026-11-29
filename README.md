@@ -192,3 +192,7 @@ hold at larger scale.
 | A route answers `409 module_disabled` | That module was stopped in the switchboard at the bottom of the **Plugins** page. Start it again there. |
 | Plugin says "configure required field(s) first" | Fill the fields on the plugin card and save; a plugin with a required secret cannot be enabled before it is configured. |
 | Agent run stops with `budget_exceeded` | The run hit its step or token cap. Raise the budgets on the agent definition. |
+
+## License
+
+[MIT](LICENSE) © Retsumdk
