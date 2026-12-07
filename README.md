@@ -8,6 +8,13 @@ It is deliberately small. No accounts, no billing, no hosted infrastructure: a s
 bearer token, a SQLite file, a workspace directory, and a React client served by the same
 server that answers the API.
 
+[![HARNESS workspace: chat, files and agents in one page](./docs/screenshot.png)](https://retsumdk.github.io/harness-demo/)
+
+**Try it in the browser →** <https://retsumdk.github.io/harness-demo/> — the same app over
+in-memory storage, seeded with two agents, three files and two finished runs. Nothing to
+install and no model key needed: the bundled `mock` provider still calls real workspace
+tools, so the tool loop is visible from the first message.
+
 ---
 
 ## Run it
