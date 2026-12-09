@@ -203,3 +203,10 @@ hold at larger scale.
 ## License
 
 [MIT](LICENSE) © Retsumdk
+
+---
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) — what each release contains, and what the first one
+started from.
