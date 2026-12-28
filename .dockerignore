@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+dist
+demo
+.harness
+.env
+.env.*
+!.env.example
+*.db
+*.log
+brief.md
+STATE.json
+REVIEW.md
+DEFECTS-OPEN.md

@@ -37,6 +37,32 @@ endpoint to use a real model (see `.env.example`).
 Requirements: Bun 1.1 or newer (built and tested on 1.4). Nothing else — SQLite is
 `bun:sqlite`, the server is Hono, the client is React built by Vite.
 
+### Docker
+
+A host without Bun is enough: the same build runs as a container. `.github/workflows/docker.yml`
+builds `linux/amd64` and `linux/arm64` images and publishes them to GHCR on every push to
+`main` and every release tag, so there is nothing to build to try it:
+
+```bash
+docker run --rm -p 8787:8787 \
+  -e HARNESS_TOKEN=dev-token \
+  -v harness-data:/data \
+  ghcr.io/retsumdk/harness:latest
+```
+
+Or build the image from this repo:
+
+```bash
+docker build -t harness .
+docker run --rm -p 8787:8787 -e HARNESS_TOKEN=dev-token -v harness-data:/data harness
+```
+
+Then open <http://localhost:8787> and paste the token, exactly as above. `HARNESS_HOME` is
+`/data` in the image, so the named volume holds `harness.db` and `workspace/` and the
+container itself stays disposable; `HARNESS_PORT` and the `OPENAI_*` variables from
+`.env.example` are read the same way as when running from source. The image runs as a
+non-root user and answers `GET /health` for the container health check.
+
 ---
 
 ## What you can do with it
