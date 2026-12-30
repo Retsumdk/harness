@@ -20,7 +20,7 @@ import { createApp } from "./app";
 import { readSettings } from "./routes-workspace";
 import { seedIfNeeded } from "./seed";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 export interface HarnessOptions {
   /** Directory holding the database and the workspace; created if missing. */

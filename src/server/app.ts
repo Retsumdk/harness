@@ -33,7 +33,7 @@ const same = (a: string, b: string) => {
 export function createApp(deps: AppDeps): Hono {
   if (!deps.token) throw new Error("HARNESS_TOKEN is required");
   const app = new Hono();
-  app.get("/health", (c) => c.json({ ok: true, version: deps.version ?? "0.1.0", modules: deps.modules?.() ?? deps.moduleService?.list() ?? [] }));
+  app.get("/health", (c) => c.json({ ok: true, version: deps.version ?? "0.2.0", modules: deps.modules?.() ?? deps.moduleService?.list() ?? [] }));
 
   app.use("/api/*", async (c, next) => {
     const h = c.req.header("authorization") ?? "";

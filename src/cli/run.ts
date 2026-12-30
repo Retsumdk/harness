@@ -158,7 +158,7 @@ export async function runCli(argv: string[], io: CliIo): Promise<number> {
   const { command, positionals, flags } = parsed;
   if (flags.help) { io.stdout(USAGE); return 0; }
   if (!command) { io.stdout(USAGE); return 2; }
-  if (command === "version") { io.stdout("harness 0.1.0\n"); return 0; }
+  if (command === "version") { io.stdout("harness 0.2.0\n"); return 0; }
 
   const base = ((flags.base as string) ?? io.env.HARNESS_URL ?? "http://localhost:8787").replace(/\/$/, "");
   const token = (flags.token as string) ?? io.env.HARNESS_TOKEN ?? "";

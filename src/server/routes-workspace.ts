@@ -122,7 +122,7 @@ export function registerWorkspaceRoutes(app: Hono, deps: WorkspaceRouteDeps): vo
     tools: deps.tools?.() ?? [],
     modules: deps.modules?.() ?? [],
     workspace: workspace.root,
-    version: deps.version ?? "0.1.0",
+    version: deps.version ?? "0.2.0",
   }));
 
   app.put("/api/settings", async (c) => {

@@ -5,6 +5,39 @@ All notable changes to HARNESS are recorded here. The format follows
 [semantic versioning](https://semver.org/spec/v2.0.0.html) from `v0.2.0` onward. Until
 `v1.0.0` a minor bump may change the HTTP API; every such change is listed here.
 
+## [0.2.0] — 2026-12-30
+
+The container release. Nothing in the HTTP API changed since `0.1.0`; what changed is how you
+can run it — a host without Bun, or without a build step, can now pull an image.
+
+### Added
+
+- **Container image.** A two-stage `Dockerfile` on `oven/bun:1.4-slim`: the build stage
+  installs from `bun.lock` with `--frozen-lockfile` and runs `build:web`, and the runtime stage
+  ships only `package.json`, `node_modules`, `src` and `dist`. It runs as a dedicated non-root
+  `harness` user (uid 1001, not whatever the base image happens to use), keeps state on a
+  declared `/data` volume through `HARNESS_HOME`, and declares a `HEALTHCHECK` that asks
+  `/health` with `bun -e fetch` — the slim image has no `curl`.
+- **GHCR publish workflow.** `.github/workflows/docker.yml` builds `linux/amd64` and
+  `linux/arm64` and pushes to `ghcr.io/retsumdk/harness` on every push to `main` and every
+  `v*` tag, tagged `main` / `latest` / semver, with an `org.opencontainers.image.source` label
+  so the package links back to this repo. It then runs the image it just pushed and requires
+  `/health` and `/` to answer, so an image that cannot boot fails the workflow instead of
+  reaching a stranger.
+- **README: a `docker run` quick start** beside the Bun path, plus the local `docker build`
+  variant and the notes on the `/data` volume and the non-root health check.
+- The `docker` repository topic.
+
+### Changed
+
+- The version is reported as `0.2.0` everywhere it is printed: `package.json`, `/health`,
+  `/api/settings`, the CLI `version` command and the demo build.
+
+### Notes
+
+- `ghcr.io/retsumdk/harness` is public: `docker run` needs no GitHub login, and the multi-arch
+  manifest covers Apple silicon as well as amd64.
+
 ## [0.1.0] — 2026-12-09
 
 The first tagged release. HARNESS has been usable since November; this tag marks the point
@@ -71,4 +104,5 @@ practice. The ones worth knowing before deploying:
 - The static demo uses the mock provider only, and the hosted demo keeps conversations but
   forgets uploaded files on reload.
 
+[0.2.0]: https://github.com/Retsumdk/harness/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Retsumdk/harness/releases/tag/v0.1.0

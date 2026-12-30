@@ -26,7 +26,7 @@ import { PersistentStore, type StorageLike } from "./store";
 /** The demo never asks for a credential; this token exists so the same auth
  *  middleware runs and a stray cross-tab request is still rejected. */
 export const DEMO_TOKEN = "demo-token";
-export const DEMO_VERSION = "0.1.0";
+export const DEMO_VERSION = "0.2.0";
 const FS_TOOLS = ["fs.read", "fs.write", "fs.list", "fs.search"];
 
 export interface DemoKernelOptions {

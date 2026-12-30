@@ -82,7 +82,7 @@ describe("health and ls", () => {
   test("health reports the instance and its modules", async () => {
     const r = await cli(["health"]);
     expect(r.exitCode).toBe(0);
-    expect(r.out).toContain("HARNESS 0.1.0");
+    expect(r.out).toContain("HARNESS 0.2.0");
     expect(r.out).toContain("running");
   });
 
